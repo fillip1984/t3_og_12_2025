@@ -1,9 +1,8 @@
-import z from "zod/v4";
-import { createTRPCRouter, protectedProcedure } from "../trpc";
-import { tasks } from "~/server/db/schema/schema";
-import { read } from "node:fs";
-import { user } from "~/server/db/schema/auth-schema";
 import { and, eq } from "drizzle-orm";
+import z from "zod/v4";
+import { user } from "~/server/db/schema/auth-schema";
+import { tasks } from "~/server/db/schema/schema";
+import { createTRPCRouter, protectedProcedure } from "../trpc";
 
 export const taskRouter = createTRPCRouter({
   create: protectedProcedure
@@ -22,7 +21,7 @@ export const taskRouter = createTRPCRouter({
     }),
   readAll: protectedProcedure.query(async ({ ctx }) => {
     return await ctx.db.query.tasks.findMany({
-      where: eq(user.id, ctx.session.user.id),
+      // where: eq(user.id, ctx.session.user.id),
     });
   }),
   readById: protectedProcedure

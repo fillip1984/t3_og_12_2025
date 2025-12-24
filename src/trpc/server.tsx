@@ -1,16 +1,12 @@
-import "server-only";
-
-import { headers } from "next/headers";
+import type { TRPCQueryOptions } from "@trpc/tanstack-react-query";
 import { cache } from "react";
+import { headers } from "next/headers";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
+import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 
-import { appRouter, type AppRouter } from "~/server/api/root";
-import { createTRPCContext } from "~/server/api/trpc";
 import { createQueryClient } from "./query-client";
-import {
-  createTRPCOptionsProxy,
-  type TRPCQueryOptions,
-} from "@trpc/tanstack-react-query";
+import { appRouter, createTRPCContext, type AppRouter } from "~/server/api";
+import { auth } from "~/server/auth";
 
 /**
  * This wraps the `createTRPCContext` helper and provides the required context for the tRPC API when
@@ -22,6 +18,7 @@ const createContext = cache(async () => {
 
   return createTRPCContext({
     headers: heads,
+    auth,
   });
 });
 

@@ -8,13 +8,11 @@ import {
   httpBatchStreamLink,
   loggerLink,
 } from "@trpc/client";
+import { createTRPCContext } from "@trpc/tanstack-react-query";
 import SuperJSON from "superjson";
 
 import { env } from "~/env";
 import { createQueryClient } from "./query-client";
-// import type { AppRouter } from "~/server/api/root";
-// import { createTRPCContext } from "~/server/api/trpc";
-import { createTRPCContext } from "@trpc/tanstack-react-query";
 import type { AppRouter } from "~/server/api";
 
 let clientQueryClientSingleton: QueryClient | undefined = undefined;

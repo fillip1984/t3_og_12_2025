@@ -1,13 +1,11 @@
 import "~/styles/globals.css";
 
 import { type Metadata } from "next";
-import { Geist } from "next/font/google";
 
-import { TRPCReactProvider } from "~/trpc/react";
 import { ThemeProvider } from "next-themes";
-import SideNav from "~/components/SideNav";
-import { getSession } from "~/server/auth/server";
 import SignIn from "~/components/SignIn";
+import { getSession } from "~/server/auth/server";
+import { TRPCReactProvider } from "~/trpc/react";
 
 export const metadata: Metadata = {
   title: "Create T3 App",
@@ -21,7 +19,7 @@ export default async function RootLayout({
   const session = await getSession();
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <TRPCReactProvider>
           <ThemeProvider
