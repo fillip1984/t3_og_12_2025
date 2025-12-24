@@ -5,6 +5,19 @@ import { useTRPC } from "~/trpc/react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useState } from "react";
+import type { TaskType } from "~/server/api/types";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "./ui/item";
+import { ChevronRightIcon } from "lucide-react";
+import Loading from "./ui/loading";
+import { Checkbox } from "./ui/checkbox";
+import { Spinner } from "./ui/spinner";
 
 export default function TaskList() {
   const trpc = useTRPC();
@@ -16,20 +29,72 @@ export default function TaskList() {
     error,
   } = useQuery(trpc.task.readAll.queryOptions());
 
-  return (
-    <div>
-      Tasks
-      {isError ? <div>Error loading tasks: {error?.message}</div> : "Worked"}
-      {tasks?.map((task) => (
-        <div key={task.id}>{task.title}</div>
-      ))}
-      <AddTask />
-    </div>
-  );
+  if (isLoading || isError) {
+    return <Loading isLoading={isLoading} isError={isError} retry={refetch} />;
+  }
+
+  if (tasks) {
+    return (
+      <div className="flex w-full grow flex-col gap-4 overflow-hidden p-3 md:mx-auto md:max-w-200">
+        <h4>Tasks</h4>
+        <div>
+          {tasks.filter((task) => !task.completed).length}/{tasks.length}
+        </div>
+        <div className="flex flex-col gap-2 overflow-y-auto p-3 pb-24">
+          {tasks?.map((task) => (
+            <TaskCard key={task.id} task={task} />
+          ))}
+        </div>
+        <AddTask />
+      </div>
+    );
+  }
 }
+
+const TaskCard = ({ task }: { task: TaskType }) => {
+  const trpc = useTRPC();
+  const queryClient = useQueryClient();
+  const updateTask = useMutation(
+    trpc.task.update.mutationOptions({
+      onSuccess: () => {
+        queryClient.invalidateQueries(trpc.task.pathFilter());
+      },
+    }),
+  );
+
+  return (
+    <Item variant={"outline"}>
+      <ItemMedia>
+        {updateTask.isPending ? (
+          <Spinner />
+        ) : (
+          <Checkbox
+            checked={task.completed}
+            onClick={() =>
+              updateTask.mutateAsync({
+                id: task.id,
+                completed: !task.completed,
+              })
+            }
+          />
+        )}
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>{task.title}</ItemTitle>
+        <ItemDescription className={!task.description ? "text-muted" : ""}>
+          {task.description ?? "no description"}
+        </ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <ChevronRightIcon />
+      </ItemActions>
+    </Item>
+  );
+};
 
 const AddTask = () => {
   const [title, setTitle] = useState("");
+
   const trpc = useTRPC();
   const queryClient = useQueryClient();
   const createTask = useMutation(
@@ -50,8 +115,11 @@ const AddTask = () => {
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
+        placeholder="Add new task..."
       ></Input>
-      <Button onClick={handleCreateTask}>Add</Button>
+      <Button onClick={handleCreateTask} isLoading={createTask.isPending}>
+        Add
+      </Button>
     </div>
   );
 };

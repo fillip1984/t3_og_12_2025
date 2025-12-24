@@ -6,6 +6,7 @@ import { ThemeProvider } from "next-themes";
 import SignIn from "~/components/SignIn";
 import { getSession } from "~/server/auth/server";
 import { TRPCReactProvider } from "~/trpc/react";
+import SideNav from "~/components/SideNav";
 
 export const metadata: Metadata = {
   title: "Create T3 App",
@@ -19,7 +20,7 @@ export default async function RootLayout({
   const session = await getSession();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body>
         <TRPCReactProvider>
           <ThemeProvider
@@ -31,7 +32,7 @@ export default async function RootLayout({
             <div className="flex h-screen overflow-hidden">
               {session?.session ? (
                 <>
-                  {/* <SideNav /> */}
+                  <SideNav />
                   {children}
                 </>
               ) : (
