@@ -8,5 +8,5 @@ export default {
   dbCredentials: {
     url: env.DATABASE_URL,
   },
-  tablesFilter: ["t3_og_12_2025_*"],
+  schemaFilter: [env.DATABASE_SCHEMA],
 } satisfies Config;
