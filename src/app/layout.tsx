@@ -33,7 +33,7 @@ export default async function RootLayout({
             <div className="flex h-screen overflow-hidden">
               {session?.session ? (
                 <>
-                  <SideNav />
+                  {/* <SideNav /> */}
                   {children}
                 </>
               ) : (
