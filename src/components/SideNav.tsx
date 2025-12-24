@@ -15,7 +15,7 @@ export default function SideNav() {
       <div className="flex grow flex-col items-center">
         {/* main nav section */}
       </div>
-      <div className="flex flex-col items-center">
+      <div className="flex flex-col items-center gap-2">
         {/* trailing nav section */}
         {session?.user && <div className="mb-2">Hi, {session.user.name}</div>}
         <Button

@@ -1,31 +1,8 @@
 import { relations } from "drizzle-orm";
-import { boolean, index, pgSchema, text, timestamp } from "drizzle-orm/pg-core";
-import { env } from "~/env";
+import { boolean, index, text, timestamp } from "drizzle-orm/pg-core";
+import { appSchema } from "./db-schema";
 
-const t3Og122025Schema = pgSchema(env.DATABASE_SCHEMA);
-
-export const posts = t3Og122025Schema.table(
-  "post",
-  (d) => ({
-    id: d.integer().primaryKey().generatedByDefaultAsIdentity(),
-    name: d.varchar({ length: 256 }),
-    createdById: d
-      .varchar({ length: 255 })
-      .notNull()
-      .references(() => user.id),
-    createdAt: d
-      .timestamp({ withTimezone: true })
-      .$defaultFn(() => new Date())
-      .notNull(),
-    updatedAt: d.timestamp({ withTimezone: true }).$onUpdate(() => new Date()),
-  }),
-  (t) => [
-    index("created_by_idx").on(t.createdById),
-    index("name_idx").on(t.name),
-  ],
-);
-
-export const user = t3Og122025Schema.table("user", {
+export const user = appSchema.table("user", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
@@ -38,7 +15,7 @@ export const user = t3Og122025Schema.table("user", {
     .notNull(),
 });
 
-export const session = t3Og122025Schema.table(
+export const session = appSchema.table(
   "session",
   {
     id: text("id").primaryKey(),
@@ -57,7 +34,7 @@ export const session = t3Og122025Schema.table(
   (table) => [index("session_userId_idx").on(table.userId)],
 );
 
-export const account = t3Og122025Schema.table(
+export const account = appSchema.table(
   "account",
   {
     id: text("id").primaryKey(),
@@ -81,7 +58,7 @@ export const account = t3Og122025Schema.table(
   (table) => [index("account_userId_idx").on(table.userId)],
 );
 
-export const verification = t3Og122025Schema.table(
+export const verification = appSchema.table(
   "verification",
   {
     id: text("id").primaryKey(),
