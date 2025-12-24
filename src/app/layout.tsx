@@ -6,6 +6,8 @@ import { Geist } from "next/font/google";
 import { TRPCReactProvider } from "~/trpc/react";
 import { ThemeProvider } from "next-themes";
 import SideNav from "~/components/SideNav";
+import { getSession } from "~/server/auth/server";
+import SignIn from "~/components/SignIn";
 
 export const metadata: Metadata = {
   title: "Create T3 App",
@@ -13,9 +15,11 @@ export const metadata: Metadata = {
   icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const session = await getSession();
+
   return (
     <html lang="en">
       <body>
@@ -27,8 +31,14 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <div className="flex h-screen overflow-hidden">
-              <SideNav />
-              {children}
+              {session?.session ? (
+                <>
+                  <SideNav />
+                  {children}
+                </>
+              ) : (
+                <SignIn />
+              )}
             </div>
           </ThemeProvider>
         </TRPCReactProvider>
