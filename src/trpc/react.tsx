@@ -11,9 +11,9 @@ import {
 import { createTRPCContext } from "@trpc/tanstack-react-query";
 import SuperJSON from "superjson";
 
+import type { AppRouter } from "~/server/api";
 import { env } from "~/env";
 import { createQueryClient } from "./query-client";
-import type { AppRouter } from "~/server/api";
 
 let clientQueryClientSingleton: QueryClient | undefined = undefined;
 const getQueryClient = () => {

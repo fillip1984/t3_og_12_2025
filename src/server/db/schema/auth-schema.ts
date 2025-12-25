@@ -1,5 +1,6 @@
 import { relations } from "drizzle-orm";
 import { boolean, index, text, timestamp } from "drizzle-orm/pg-core";
+
 import { appSchema } from "./db-schema";
 
 export const user = appSchema.table("user", {

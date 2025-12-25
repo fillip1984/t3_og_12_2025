@@ -1,12 +1,12 @@
 import "~/styles/globals.css";
 
 import { type Metadata } from "next";
-
 import { ThemeProvider } from "next-themes";
+
+import SideNav from "~/components/SideNav";
 import SignIn from "~/components/SignIn";
 import { getSession } from "~/server/auth/server";
 import { TRPCReactProvider } from "~/trpc/react";
-import SideNav from "~/components/SideNav";
 
 export const metadata: Metadata = {
   title: "Create T3 App",

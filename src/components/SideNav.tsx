@@ -1,9 +1,10 @@
 "use client";
 
-import { authClient } from "~/server/auth/client";
-import ThemeToggle from "./ui/theme-toggle";
-import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
+
+import { authClient } from "~/server/auth/client";
+import { Button } from "./ui/button";
+import ThemeToggle from "./ui/theme-toggle";
 
 export default function SideNav() {
   const { data: session } = authClient.useSession();

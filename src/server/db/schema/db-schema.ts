@@ -1,4 +1,5 @@
 import { pgSchema, timestamp, uuid } from "drizzle-orm/pg-core";
+
 import { env } from "~/env";
 
 export const appSchema = pgSchema(env.DATABASE_SCHEMA);

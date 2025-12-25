@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChevronRightIcon } from "lucide-react";
+
+import type { TaskType } from "~/server/api/types";
 import { useTRPC } from "~/trpc/react";
 import { Button } from "./ui/button";
+import { Checkbox } from "./ui/checkbox";
 import { Input } from "./ui/input";
-import { useState } from "react";
-import type { TaskType } from "~/server/api/types";
 import {
   Item,
   ItemActions,
@@ -14,9 +17,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "./ui/item";
-import { ChevronRightIcon } from "lucide-react";
 import Loading from "./ui/loading";
-import { Checkbox } from "./ui/checkbox";
 import { Spinner } from "./ui/spinner";
 
 export default function TaskList() {
