@@ -26,7 +26,6 @@ export default function TaskList() {
     isLoading,
     isError,
     refetch,
-    error,
   } = useQuery(trpc.task.readAll.queryOptions());
 
   if (isLoading || isError) {

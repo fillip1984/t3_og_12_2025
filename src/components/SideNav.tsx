@@ -6,7 +6,7 @@ import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
 
 export default function SideNav() {
-  const { data: session, isPending, error } = authClient.useSession();
+  const { data: session } = authClient.useSession();
   const router = useRouter();
 
   return (
