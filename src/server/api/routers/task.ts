@@ -22,6 +22,7 @@ export const taskRouter = createTRPCRouter({
   readAll: protectedProcedure.query(async ({ ctx }) => {
     return await ctx.db.query.tasks.findMany({
       where: eq(tasks.userId, ctx.session.user.id),
+      orderBy: (tasks, { desc }) => [desc(tasks.createdAt)],
     });
   }),
   readById: protectedProcedure

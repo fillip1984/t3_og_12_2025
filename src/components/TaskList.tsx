@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronRightIcon } from "lucide-react";
+import { Calendar, ChevronRightIcon } from "lucide-react";
 
 import type { TaskType } from "~/server/api/types";
 import { useTRPC } from "~/trpc/react";
@@ -38,7 +38,7 @@ export default function TaskList() {
       <div className="flex w-full grow flex-col gap-4 overflow-hidden p-3 md:mx-auto md:max-w-200">
         <h4>Tasks</h4>
         <div>
-          {tasks.filter((task) => !task.completed).length}/{tasks.length}
+          {tasks.filter((task) => task.completed).length}/{tasks.length}
         </div>
         <div className="flex flex-col gap-2 overflow-y-auto p-3 pb-24">
           {tasks?.map((task) => (
@@ -81,8 +81,11 @@ const TaskCard = ({ task }: { task: TaskType }) => {
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{task.title}</ItemTitle>
-        <ItemDescription className={!task.description ? "text-muted" : ""}>
-          {task.description ?? "no description"}
+        <ItemDescription>
+          <span className={!task.description ? "text-muted" : ""}>
+            {task.description ?? "no description"}
+          </span>
+          <Calendar /> {task.createdAt.toLocaleTimeString()}
         </ItemDescription>
       </ItemContent>
       <ItemActions>
